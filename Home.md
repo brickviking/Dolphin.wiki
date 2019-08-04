@@ -4,48 +4,67 @@ This section of the wiki is devoted to getting Dolphin7 installed and running un
 
 ### Prerequisites
 ***
-* A recent Linux distribution such as Fedora or Ubuntu. Mac OS X might do, but only if you can install wine onto it (I hear wineskins is great). FreeBSD may do, as long as you can get a recent wine for FreeBSD.
-* Graphical interface. Xorg or Wayland, running some form of window manager or session manager like Gnome-Shell.
-* wine, and all its prerequisites. You can usually get your distro's package manager to handle these, but they commonly include some fonts and things to talk to sound devices.
-* winetricks. You'll need this to install some other prerequisites that Dolphin will need. Dolphin won't currently run on wine without these.
-* git, and git-lfs. You need this to download most of the files involved in the Dolphin image creation except for the VM files.
-* wget. You could use curl or something like those, so check their man pages. I've used wget in the commands down below.
+* A recent Linux distribution such as Fedora or Ubuntu. Mac OS X might do, but only if you can install _wine_ onto it (I hear _wineskins_ is great). FreeBSD may do, as long as you can get a recent _wine_ for FreeBSD.
+* Graphical interface. _Xorg_ or _Wayland_, running some form of window manager or session manager like Gnome-Shell.
+* _wine_, and all its prerequisites. You can usually get your distro's package manager to handle these, but they commonly include some fonts and things to talk to sound devices.
+* _winetricks_. You'll need this to install some other prerequisites that Dolphin will need. Dolphin won't currently run on wine without these.
+* _wget_. You could use curl or something like those, so check their man pages. I've used wget in the commands down below.
+* A working Terminal of some sort. This can be from _KDE_, _Gnome-Terminal_, _xfce's_ terminal or even the venerable _xterm_. All of these will work equally well.
 
 ### Setup
 ***
 Now you need a brand new .wine directory (or folder, if you come from a Mac background). I'll be using _/home/user_ to symbolise your home directory. Create the new _.wine_ using the following command in a Terminal:
 ```
-[user@localhost]/home/user$ WINEARCH=win32 WINEPREFIX=Dolphin.wine winecfg
+[user@localhost]/home/user$ WINEARCH=win32 WINEPREFIX=/home/user/Dolphin.wine winecfg
+user$ export WINEPREFIX=/home/user/Dolphin.wine
 ```
-Check that the Windows version says "Windows 7", then close winecfg. If you need to tweak other things in there, go ahead but don't do too much at the moment.
+Check that the Windows version says "Windows 7", then close winecfg. If you need to tweak other things in there, go ahead but don't do too much at the moment. The last line is to make sure that for this terminal, we don't have to keep typing the WINEPREFIX every time we need to access that particular installation.
 
 The reason I've put it all in a separate _Dolphin.wine_ directory, is to keep it separate from all your other wonderful programs under .wine that may have requirements that conflict with what we add for Dolphin. After this, you should add things to _Dolphin.wine_ with winetricks as follows:
 ```
-user$ WINEPREFIX=Dolphin.wine winetricks gdiplus dotnet35 vcrun2017
+user$ winetricks gdiplus dotnet35 vcrun2017
 ```
-
 I've found this to give a reasonable subset of functionality, the only real bugs I've found have been in rendering Workspace windows. Hopefully wine can sort this out in the future, but as of 4.8, I've had to shrink the Workspace down so it squeezes the right hand toolbar back into visibility, otherwise I get 
 [bugs like this](https://github.com/dolphinsmalltalk/Dolphin/issues/799)
 appearing. Another example where I changed things a bit was
-[shown here](https://github.com/dolphinsmalltalk/Dolphin/issues/693).
+[shown here](https://github.com/dolphinsmalltalk/Dolphin/issues/693), but that ended up with other issues.
 
 ### Installing Dolphin
 ***
 The instructions over on dolphinsmalltalk/Dolphin mostly hold true, except for the fact you're working within a Linux environment.
+
+### Installing a release version of Dolphin
+***
+If you want to simply grab a complete Dolphin release (7.1.4 of this writing) then simply download the Dolphin7Setup.exe file
+[from here](https://github.com/dolphinsmalltalk/Dolphin/releases/tag/v7.1.4) to your home directory (usually /home/yourusername). 
+
+``` 
+user$ wine Dolphin7Setup.exe
+```
+This will put the Dolphin program and its other bits into _~/Dolphin.wine/drive_c/Program Files/Dolphin Smalltalk 7/_  and will put a Dolphin image and Welcome.st file into _~/Documents/Dolphin Smalltalk 7/_. You then go to the Documents directory to run Dolphin on the image there as explained below in 
+[Running Dolphin](#running_dolphin).
+
+
+Otherwise, if you want to build a fresh Dolphin image from the ongoing development files, continue on.
+
+### Installing the development system
+* Install git and git-lfs using your distro's package manager (apt/dnf/yum/whatever). You need git to download most of the files involved in the Dolphin image creation except for the VM files.
+* If you've never installed git on this machine, you'll also need to run:  
+```
+$ git init
+```
+This sets up git for your user. You'll probably need to have an account on github too if you wish to report problems.
 * Create a directory to hold Dolphin. In my case, I used _~/src/smalltalk/Dolphin_ and that's what I'll be using as an example through these next steps.
 ```
-user$ mkdir -p src/smalltalk; cd src/smalltalk
+user$ mkdir -p ~/src/smalltalk; cd ~/src/smalltalk
 ```
-Now you have a choice. If you want to simply grab a complete Dolphin release (7.1.4 of this writing) then simply grab files
-[from here.](https://github.com/dolphinsmalltalk/Dolphin/releases/tag/v7.1.4). You can then skip down to "Running Dolphin".
 
-Otherwise, if you want the ongoing development files, continue on:
-* run the following command to grab the repository files, then make sure you're in there for the next steps.
+* Run the following command to grab the repository files, then make sure you're in there for the next steps.
 ```
 smalltalk$ git clone https://github.com/dolphinsmalltalk/Dolphin
 smalltalk$ cd Dolphin
 ```
-Some of the files are stored using git's LargeFileStorage, so we'll need to make sure git grabs those:
+* Some of the files are stored using git's LargeFileStorage, so we'll need to make sure git grabs those:
 ```
 Dolphin$ git lfs initialize
 Dolphin$ git pull
@@ -61,16 +80,39 @@ If you're using curl, then replace the -O with -o.
 ```
 Dolphin$ unzip DolphinVM-${DolphinVer}.zip
 ```
-* run wine as follows:
+### Create the current DPRO image.
+***
+* Now that you have the boot files and the VM, we need to generate the proper image file, so run wine as follows:
 ```
-Dolphin$ WINEPREFIX=/home/user/Dolphin.wine wine Dolphin7.exe DBOOT.img7 DolphinProfessional
+Dolphin$ wine ./Dolphin7.exe DBOOT.img7 DolphinProfessional
+```
+This should eventually leave a DPRO.img7 file and two other files in the current directory, along with a lot of other information. You'll need this next set of commands, as this will "install" Dolphin7.exe and other files into the right place in your _Dolphin.wine_.
+
+```
+Dolphin$ mkdir -p ${WINEPREFIX}/drive_c/"Program Files"/"Dolphin Smalltalk 7"/
+Dolphin$ cp *.dll *.exe ${WINEPREFIX}/drive_c/"Program Files"/"Dolphin Smalltalk 7"/
+Dolphin$ cp -a Help Resources README.md ${WINEPREFIX}/drive_c/Program Files/"Dolphin Smalltalk 7"/
+Dolphin$ cp Education* ${WINEPREFIX}/drive_c/Program Files/"Dolphin Smalltalk 7"/
+Dolphin$ regsvr32 "C:\\Program Files\\Dolphin Smalltalk 7\\DolphinVM.dll"
+```
+That takes care of registering the DLL so that wine can run Dolphin. Now it's time to put the image and its files into your Documents directory:
+```
+Dolphin$ mkdir -p ~/Documents/"Dolphin Smalltalk 7"/
+Dolphin$ cp DPRO.* Welcome.st ~/Documents/"Dolphin Smalltalk 7"/
+Dolphin$ cd ~/Documents/"Dolphin Smalltalk 7"/
 ```
 ### Running Dolphin
 ***
-Afterwards, you can run Dolphin7 with this command:
+Afterwards, depending on where you put the image, you can run Dolphin7 with this command:
 ```
-Dolphin$ WINEPREFIX=/home/user/Dolphin.wine wine Dolphin7.exe DPRO.img7
+/home/user/src/smalltalk/Dolphin$ wine ./Dolphin7.exe DPRO.img7
 ```
+If you want to run the release version, or the version you installed from the above instructions, then you'll need this:
+```
+/home/user$ cd ~/Documents/"Dolphin Smalltalk 7"
+Dolphin Smalltalk 7$ wine "C:\\Program Files\\Dolphin Smalltalk 7\\Dolphin7.exe" DPRO.img7
+```
+
 
 Welcome to Dolphin!
 
@@ -78,4 +120,39 @@ Welcome to Dolphin!
 ***
 What to do when things go wrong? That's hard to say, as both wine and Dolphin are moving targets. Often, it's a simple case of waiting, but when some bugs have been around for ten or more years, that's not always an appealing option. At least Dolphin is getting attention, but as it's Windows-focused, adjustments for wine are deliberately minimal. Checking the issues both here or on dolphinsmalltalk for [wine] tags will yield information on how I (or anyone else) handled those.
 
+### Can't find Dolphin7.exe when I come back the next day
+Ah. You might want to make the change semi-permanent by putting an export into your .bashrc, but that doesn't solve the problem of what to do with all your other lovely programs running under wine in ~/.wine. I don't really have a good fix for this, aside from remembering to run:
+```
+user$ export WINPREFIX=/home/user/Dolphin.wine/
+```
+each time you need to run Dolphin. If anyone can think of something better, such as a shell that invokes Dolphin for you, then I'm all ears. Present it as an issue here.
 
+### Missing image file
+Sometimes, running Dolphin7.exe on its own won't work, as it might claim it can't find the image file. In this case, it's easy enough to fix, simply by changing into the directory where the image file lives, calling Dolphin7.exe with the image file like this:
+```
+/home/user$ cd Documents/"Dolphin Smalltalk 7"
+Dolphin Smalltalk 7$ wine "C:\\Program Files\Dolphin Smalltalk 7\Dolphin7.exe" DPRO.img7
+```
+### Missing native gdiplus
+Sometimes it won't even get that far, you might end up with perhaps the splash screen and a window saying "Dolphin7 has encountered a serious problem and needs to close. Sorry about the inconvenience" with two buttons. Usually this means that you haven't run winetricks to install gdiplus. Dolphin doesn't work without a native version of this yet, and until wine can duplicate everything that a native gdiplus can do, we have to install the native version. If you have run winetricks to install gdiplus and you're still seeing this, run winecfg and see if gdiplus is set to (native) in the Libraries tab.
+```
+Dolphin Smalltalk 7$ winecfg
+```
+
+### Icons in toolbar are all grey squares and take up too much room
+There's a couple of reasons for this, both associated with too early a version of comctl32. If you had installed comctl32 with winetricks, you would see this problem, because the version installed would be 5.81, dating from the release of Internet Explorer 5. It's too old to support more modern commands like "Display a greyed-out icon", or "Set aside x amount of space per icon and add a few pixels to the size of the toolbar". In this scenario, the only fix I have found currently is simply to start again with a new .wine directory, remembering _not_ to install comctl32 with winetricks. Besides which, we got a later version of comctl32 from installing dotnet35, although it has the issues  mentioned below.
+
+### Some icons in vertical toolbar on workspace are missing, or aren't vertically aligned
+This is a weird one, because apparently the buttons are there, but they're not arranged the right way. If you've gone to the System Folder and clicked "Workspace" or fired one up from the menu, you'll end up seeing a window, but it'll lock everything up, and the icons on the right hand side will look wonky. In this scenario, the only fix I've found involves grabbing the bottom of the window and dragging it up gently until the cut/copy/paste/delete icons stay visible. You can then use the remainder of Dolphin. This is issue dolphinsmalltalk/Dolphin#799 at the moment.
+
+### I can't stop the splash screen from appearing every time Dolphin starts
+This one's easy. Double-click the User Preferences icon, select "Development System", and scroll down until you see a setting called splashShowAtStartup. Double-click this, and then click the "Save Image" camera icon on the top left of your window. 
+
+### Half the icons look weird and have squares instead of pictures
+Those icons are text. Believe it or not, the "pictures" come from Unicode letters in the Segoe UI font family. If you can get a copy of that, install it either into the wine directory in Dolphin.wine/drive_c/windows/Fonts/ or install your distro's copy instead, if you can find it there.
+
+### I can't find the search bar
+Yup. That's right. I couldn't find it either, and the only fix I found for this problem (so far) is to increase the size of the icons to at least 32x32, but preferably 40x40. Then you'll see the search bar and be able to use it. This may have something to do with the comctl32 error mentioned above. No doubt, if we found a version of comctl32 capable of rendering everything Dolphin produces, this would no longer be an issue. But until then, we get to deal with the workarounds.
+
+### This page is too long
+That's right, I'll get to that in the next edit. This has too many lines in it now and needs to be broken up into a number of pages.
