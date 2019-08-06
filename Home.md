@@ -67,7 +67,7 @@ smalltalk$ cd Dolphin
 * Some of the files are stored using git's LargeFileStorage, so we'll need to make sure git grabs those:
 ```
 Dolphin$ git lfs initialize
-Dolphin$ git pull
+Dolphin$ git lfs pull
 ```
 * While you're at it, grab the DolphinVM files too. This will grab a zip file for the version that the git repo has set:
 ```
@@ -120,12 +120,45 @@ Welcome to Dolphin!
 ***
 What to do when things go wrong? That's hard to say, as both wine and Dolphin are moving targets. Often, it's a simple case of waiting, but when some bugs have been around for ten or more years, that's not always an appealing option. At least Dolphin is getting attention, but as it's Windows-focused, adjustments for wine are deliberately minimal. Checking the issues both here or on dolphinsmalltalk for [wine] tags will yield information on how I (or anyone else) handled those.
 
+### I got this weird Unhandled Exception in MessageBoxW
+> I get an error dialog:
+
+> 0009:Call user32.MessageBoxW(00000000,00185dc0 L"Image file 'Z:\\home\\burn\\Desktop\\Dolphin\\DBOOT.img7' is of unrecognised type '\6570\2f63\3176\6f0a'",00c0f830 L"Dolphin Smalltalk",00013010) ret=004015f1
+
+> That looks like ascii text misinterpreted as utf-16:
+> >>> '\x70\x65\x63\x2f\x76\x31\x0a\x6f'
+> 'pec/v1\no'
+
+> That's text from DBOOT.img7.
+
+> Is it possible this is pointing it to the wrong file?
+
+Yup, that's the sort of thing you'll get if you forgot to install git-lfs. It means that your DBOOT.img7 and 22 other files are only 132 bytes each, they should be a lot bigger than this. Thanks to the people on the wine-bugs@winehq mailing list for pointing this out, I really should have given them slightly better instructions.
+
+Anyhow, to fix this, install git-lfs from your package manager. I use Fedora, but it'd work fine over on Ubuntu and other Debian derivatives too, or Arch for that matter. You want ONE of the following instructions, not all of them.
+```
+(Ubuntu/Debian/other Debian derivatives)
+Dolphin$ sudo apt-get install git-lfs
+(Fedora)
+Dolphin$ sudo dnf install git-lfs
+(CentOS/Redhat)
+Dolphin$ sudo yum install git-lfs
+(OpenSUSE) Dolphin$ sudo zypper install git-lfs
+(Arch) Dolphin$ sudo pacman -S git-lfs
+```
+
+Then it's a matter of rerunning the steps above for git-lfs.
+```
+Dolphin$ git lfs initialize
+Dolphin$ git lfs pull
+```
+
 ### Can't find Dolphin7.exe when I come back the next day
 Ah. You might want to make the change semi-permanent by putting an export into your .bashrc, but that doesn't solve the problem of what to do with all your other lovely programs running under wine in ~/.wine. I don't really have a good fix for this, aside from remembering to run:
 ```
-user$ export WINPREFIX=/home/user/Dolphin.wine/
+user$ export WINEPREFIX=/home/user/Dolphin.wine/
 ```
-each time you need to run Dolphin. If anyone can think of something better, such as a shell that invokes Dolphin for you, then I'm all ears. Present it as an issue here.
+each time you need to run Dolphin. If anyone can think of something better, such as a shell that invokes Dolphin for you with the correct WINEPREFIX set, then I'm all ears. Present it as an issue here.
 
 ### Missing image file
 Sometimes, running Dolphin7.exe on its own won't work, as it might claim it can't find the image file. In this case, it's easy enough to fix, simply by changing into the directory where the image file lives, calling Dolphin7.exe with the image file like this:
