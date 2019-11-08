@@ -192,4 +192,4 @@ Yup. That's right. I couldn't find it either, and the only fix I found for this 
 That's right, I'll get to that in the next edit. This has too many lines in it now and needs to be broken up into a number of pages.
 
 ### You never answered my question.
-That's because you never asked it here, you may have opened an issue over on [dolphinsmalltalk/Dolphin] instead. If I see a question asked here, I will endeavour to find some answer that works. I may do the same over on the main Dolphin repository as well, but most of the answers from me will be placed here.
+That's because you never asked it here, you may have opened an issue over on [dolphinsmalltalk/Dolphin](https://github.com/dolphinsmalltalk/Dolphin/issues) instead. If I see a question asked here, I will endeavour to find some answer that works. I may do the same over on the main Dolphin repository as well, but most of the answers from me will be placed here.
