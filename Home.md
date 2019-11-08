@@ -4,7 +4,8 @@ This section of the wiki is devoted to getting Dolphin7 installed and running un
 
 ### Prerequisites
 ***
-* A recent Linux distribution such as Fedora or Ubuntu that can install wine as a package. Mac OS X might do, but only if you can install _wine_ onto it (I hear _wineskins_ is great). FreeBSD may do, as long as you can get a recent _wine_ for FreeBSD. If you wish to download and compile wine instead, that's also an option that can be explored, but I don't provide instructions for that—the wine team does that already.
+* A recent Linux distribution such as Fedora or Ubuntu that can install wine as a package. Mac OS X might do, but only if you can install _wine_ onto it (I hear _wineskins_ is great). FreeBSD may do, as long as you can get a recent _wine_ for FreeBSD.
+* If you wish to download and compile wine instead, that's also an option that can be explored, but I don't provide instructions for that; the wine team does that already.
 * Graphical interface. _Xorg_ or _Wayland_, running some form of window manager or session manager like Gnome-Shell.
 * _wine_, and all its prerequisites. You can usually get your distro's package manager to handle these, but they commonly include some fonts and things to talk to sound devices.
 * _winetricks_. You'll need this to install some other prerequisites that Dolphin will need. Dolphin won't currently run on wine without these.
