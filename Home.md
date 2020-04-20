@@ -4,7 +4,7 @@ That'll be a very long way away from here, however.
 
 ## Installing Dolphin Smalltalk on Linux
 
-[Installing_under_Linux] describes the process of installing Dolphin under WINE. I created it so I had a consistent set of instructions to follow in the future.
+[Installing under Linux](Installing_under_Linux) describes the process of installing Dolphin under WINE. I created it so I had a consistent set of instructions to follow in the future.
 
 
 ## 64-bit Dolphin
