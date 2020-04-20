@@ -9,7 +9,7 @@ That'll be a very long way away from here, however.
 
 ## 64-bit Dolphin
 
-At the [parent project](dolphinsmalltalk/Dolphin), valuable work is being done to make Dolphin work on a 64-bit platform, including the future move to releasing 64-bit native binaries for Windows.
+At the [parent project](https://github.com/dolphinsmalltalk/Dolphin), valuable work is being done to make Dolphin work on a 64-bit platform, including the future move to releasing 64-bit native binaries for Windows.
 
 
 
