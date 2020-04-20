@@ -1,6 +1,6 @@
 # Getting Dolphin running under Linux
 
-This section of the wiki is devoted to getting Dolphin7 installed and running under most common releases of Linux by using the WINE suite of programs to 'emulate' a minimal Windows environment. My personal experiences have been mixed, so I'm attempting to set things down so I don't have to do this all again by trial and error.
+This section of the wiki is devoted to getting Dolphin7 installed and running under most common releases of Linux by using the WINE suite of programs to 'emulate' a minimal Windows environment. My personal experiences have been mixed, so I'm attempting to set things down so I don't have to do this all again by trial and error. Througout the rest of this document, I'll be using _/home/user_ to symbolise your home directory and _user$_ to show your prompt and current directory.
 
 ### Prerequisites
 ***
@@ -15,14 +15,14 @@ This section of the wiki is devoted to getting Dolphin7 installed and running un
 
 ### Setup
 ***
-Now you need a brand new .wine directory (or folder, if you come from a Mac background). I'll be using _/home/user_ to symbolise your home directory and _user$_ to show your prompt and current directory. Create the new _.wine_ using the following command in a Terminal:
+First off, we'll need a new wine directory (or folder, if you come from a Mac OS background) for Dolphin Smalltalk. We're keeping it separate from all your other wonderful programs under .wine that may have requirements that conflict with what we add for Dolphin.
+Start a new Terminal and type the following command to create a new .wine directory (or folder, if you come from a Mac background):
 ```
-user$ WINEARCH=win32 WINEPREFIX=/home/user/Dolphin.wine winecfg
-user$ export WINEPREFIX=/home/user/Dolphin.wine
+user$ export WINEPREFIX=/home/user/Dolphin.wine; WINEARCH=win32 winecfg
 ```
-Check that the Windows version says "Windows 7", then close winecfg. If you need to tweak other things in there, go ahead but don't do too much at the moment. The last line is to make sure that for this terminal, we don't have to keep typing the WINEPREFIX every time we need to access that particular installation.
+This sets WINEPREFIX as the place to install stuff into, and creates a new 32-bit wine install to put Dolphin Smalltalk into. It then starts the winecfg program. Check that the Windows version says "Windows 7", then close winecfg. If you need to tweak other things in there, go ahead but don't do too much at the moment.
 
-The reason I've put it all in a separate _Dolphin.wine_ directory, is to keep it separate from all your other wonderful programs under .wine that may have requirements that conflict with what we add for Dolphin. After this, you should add things to _Dolphin.wine_ with winetricks as follows:
+ After this, you should add things to _Dolphin.wine_ with winetricks as follows:
 ```
 user$ winetricks gdiplus dotnet35 vcrun2017
 ```
@@ -48,10 +48,10 @@ This will put the Dolphin program and its other bits into _~/Dolphin.wine/drive_
 Otherwise, if you want to build a fresh Dolphin image from the ongoing development files, continue on.
 
 ### Installing the development system
-* Install git and git-lfs using your distro's package manager (apt/dnf/yum/whatever). You need git to download most of the files involved in the Dolphin image creation except for the VM files.
-* If you've never installed git on this machine, you'll also need to run:  
+* If you haven't already done so, install git and git-lfs using your distro's package manager (apt/dnf/yum/whatever). You need git to download most of the files involved in the Dolphin image creation except for the VM files.
+* If you've never installed git on this machine, you'll also need to run:
 ```
-$ git init
+user$ git init
 ```
 This sets up git for your user. You'll probably need to have an account on github too if you wish to report problems.
 * Create a directory to hold Dolphin. In my case, I used _~/src/smalltalk/Dolphin_ and that's what I'll be using as an example through these next steps.
