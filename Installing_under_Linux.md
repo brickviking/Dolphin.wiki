@@ -5,6 +5,7 @@ This section of the wiki is devoted to getting Dolphin7 installed and running un
 ### Prerequisites
 ***
 * A recent Linux distribution such as Fedora or Ubuntu that can install wine as a package. Mac OS X might do, but only if you can install _wine_ onto it (I hear _wineskins_ is great). FreeBSD may do, as long as you can get a recent _wine_ for FreeBSD.
+* Know how to use the package manager (yum/dnf/apt-get/pacman/yay) on your Linux box.
 * If you wish to download and compile wine instead, that's also an option that can be explored, but I don't provide instructions for that; the wine team does that already.
 * Graphical interface. _Xorg_ or _Wayland_, running some form of window manager or session manager like Gnome-Shell.
 * _wine_, and all its prerequisites. You can usually get your distro's package manager to handle these, but they commonly include some fonts and things to talk to sound devices.
@@ -14,9 +15,9 @@ This section of the wiki is devoted to getting Dolphin7 installed and running un
 
 ### Setup
 ***
-Now you need a brand new .wine directory (or folder, if you come from a Mac background). I'll be using _/home/user_ to symbolise your home directory. Create the new _.wine_ using the following command in a Terminal:
+Now you need a brand new .wine directory (or folder, if you come from a Mac background). I'll be using _/home/user_ to symbolise your home directory and _user$_ to show your prompt and current directory. Create the new _.wine_ using the following command in a Terminal:
 ```
-[user@localhost]/home/user$ WINEARCH=win32 WINEPREFIX=/home/user/Dolphin.wine winecfg
+user$ WINEARCH=win32 WINEPREFIX=/home/user/Dolphin.wine winecfg
 user$ export WINEPREFIX=/home/user/Dolphin.wine
 ```
 Check that the Windows version says "Windows 7", then close winecfg. If you need to tweak other things in there, go ahead but don't do too much at the moment. The last line is to make sure that for this terminal, we don't have to keep typing the WINEPREFIX every time we need to access that particular installation.
@@ -25,22 +26,20 @@ The reason I've put it all in a separate _Dolphin.wine_ directory, is to keep it
 ```
 user$ winetricks gdiplus dotnet35 vcrun2017
 ```
-I've found this to give a reasonable subset of functionality, the only real bugs I've found have been in rendering Workspace windows. Hopefully wine can sort this out in the future, but as of 4.8, I've had to shrink the Workspace down so it squeezes the right hand toolbar back into visibility, otherwise I get 
-[bugs like this](https://github.com/dolphinsmalltalk/Dolphin/issues/799)
-appearing. Another example where I changed things a bit was
-[shown here](https://github.com/dolphinsmalltalk/Dolphin/issues/693), but that ended up with other issues.
+I've found this to give a reasonable subset of functionality, the only real bugs I've found have been in rendering Workspace windows. Hopefully wine can sort this out in the future, but as of 4.8, I've had to shrink the Workspace down so it squeezes the right hand toolbar back into visibility, otherwise I get [bugs like this](https://github.com/dolphinsmalltalk/Dolphin/issues/799) appearing. Another example where I changed things a bit was [shown here](https://github.com/dolphinsmalltalk/Dolphin/issues/693), but that ended up with other issues.
 
 ### Installing Dolphin
 ***
 The instructions over on dolphinsmalltalk/Dolphin mostly hold true, except for the fact you're working within a Linux environment.
 
 ### Installing a release version of Dolphin
-***
-If you want to simply grab a complete Dolphin release (7.1.4 of this writing) then simply download the Dolphin7Setup.exe file
-[from here](https://github.com/dolphinsmalltalk/Dolphin/releases/tag/v7.1.4) to your home directory (usually /home/yourusername). 
+
+If you just want a Dolphin Smalltalk environment that's all ready to go (7.1.10 of this writing), then [head off to here](https://github.com/dolphinsmalltalk/Dolphin/releases/), choose the latest version and download the Dolphin7Setup.exe file to your normal download directory (usually /home/user/Downloads). 
+
+You can then install it like this:
 
 ``` 
-user$ wine Dolphin7Setup.exe
+Downloads$ wine Dolphin7Setup.exe
 ```
 This will put the Dolphin program and its other bits into _~/Dolphin.wine/drive_c/Program Files/Dolphin Smalltalk 7/_  and will put a Dolphin image and Welcome.st file into _~/Documents/Dolphin Smalltalk 7/_. You then go to the Documents directory to run Dolphin on the image there as explained below in 
 [Running Dolphin](#running_dolphin).
@@ -193,3 +192,4 @@ That's right, I'll get to that in the next edit. This has too many lines in it n
 
 ### You never answered my question.
 That's because you never asked it here, you may have opened an issue over on [dolphinsmalltalk/Dolphin](https://github.com/dolphinsmalltalk/Dolphin/issues) instead. If I see a question asked here, I will endeavour to find some answer that works. I may do the same over on the main Dolphin repository as well, but most of the answers from me will be placed here.
+
