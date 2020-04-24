@@ -6,6 +6,8 @@ That'll be a very long way away from here, however.
 
 [Installing under Linux](Installing_under_Linux) describes the process of installing Dolphin under WINE. I created it so I had a consistent set of instructions to follow in the future.
 
+## Reworking the Help so that it uses code entirely hosted within Dolphin
+[Help Discussion](Help_Discussion) gives a quick run-down on the pros and the cons of running Dolphin Help the way it currently exists. It also explains possible alternatives.
 
 ## 64-bit Dolphin
 
