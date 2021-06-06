@@ -15,21 +15,34 @@ Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>re
 
 Open up the SmalltalkWorkspaceDocument class-side in a System Browser, and look for the resource_Default_view method. Follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
 
-Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
+Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2. This is reflected in some of the images that follow.
 
-![Properties](WorkspaceCorrectionStep1.png)    ![Properties-7.2](WorkspaceCorrectionStep1a.png)
+7.1 Properties tab: ![Properties-7.1](WorkspaceCorrectionStep1.png)  7.2 Properties tab: ![Properties-7.2](WorkspaceCorrectionStep1a.png)
 
 Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
 
-![Properties](WorkspaceCorrectionStep2.png)
+![Expanded toolbars](WorkspaceCorrectionStep2.png)
 
 Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
 
-![Properties](WorkspaceCorrectionStep3a.png)
+![Select extent](WorkspaceCorrectionStep3a.png)
 
-Change the extent by swapping the two integers. For example, where it might be (23@120), change that to (120@23).
-+ Drag the toolbar item up to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
-+ Do the same for the other two toolbar items in the second toolbar.
+Change the extent by swapping the two integers.
+
+![Swap extent integers](WorkspaceCorrectionStep4a.png)
+
+For example, where it might be (23@120), change that to (120@23) and hit Accept.
+
+![Correct extent integers](WorkspaceCorrectionStep5a.png)
+
+Drag the toolbar item up to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
+
+![All entries shifted](WorkspaceCorrectionStep6a.png)
+
+Repeat the steps above for the other two toolbar items in the second toolbar.
+
+![Menu entry Ctl-T](WorkspaceCorrectionStep7.png)
+
 + Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
 + Once you're happy with the look, save the view back to the image and close out of the Composer.
 
