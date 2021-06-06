@@ -13,9 +13,9 @@ A previous page listed the instructions I gave for installing Dolphin Smalltalk 
 
 Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>resource_Default_view.
 
-+ Open up the SmalltalkWorkspaceDocument class-side in a System Browser.
-+ Look for the resource_Default_view method, and follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
-  + Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
+Open up the SmalltalkWorkspaceDocument class-side in a System Browser, and look for the resource_Default_view method. Follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
+
+Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
 
 ![Properties](WorkspaceCorrectionStep1.png)
 
@@ -25,14 +25,19 @@ Go over to the right side of the View, and open both toolbars. The first toolbar
 
 Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
 
-+ Change the extent by swapping the two integers. For example, where it might be (23@120), change that to (120@23).
+![Properties](WorkspaceCorrectionStep3a.png)
+
+Change the extent by swapping the two integers. For example, where it might be (23@120), change that to (120@23).
 + Drag the toolbar item up to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
 + Do the same for the other two toolbar items in the second toolbar.
 + Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
 + Once you're happy with the look, save the view back to the image and close out of the Composer.
 
+[Workspace - almost](DolphinWorkspaceWorks-almost.png)
+At this stage, the second—now empty—toolbar is still in the window. You can either elect to leave this as is, or remove the toolbar in the View Composer and save the view again.
+
 ![Workspace image](DolphinWorkspaceWorks.png)
 
-You should have a Workspace that'll work happily under Linux without causing graphical glitches in the rest of Dolphin Smalltalk.
+You should now have a Workspace that'll work happily under Linux without causing graphical glitches in the rest of Dolphin Smalltalk.
 
 
