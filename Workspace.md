@@ -17,7 +17,7 @@ Open up the SmalltalkWorkspaceDocument class-side in a System Browser, and look 
 
 Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
 
-![Properties](WorkspaceCorrectionStep1.png)
+![Properties](WorkspaceCorrectionStep1.png)    ![Properties-7.2](WorkspaceCorrectionStep1a.png)
 
 Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
 
