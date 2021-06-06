@@ -12,7 +12,7 @@ A previous page listed the instructions I gave for installing Dolphin Smalltalk 
 Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>resource_Default_view.
 
 + Open up the SmalltalkWorkspaceDocument class-side in a System Browser.
-+Look for the resource_Default_view method, and follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
++ Look for the resource_Default_view method, and follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
 ++ Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
 + Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
 + Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
