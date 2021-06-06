@@ -1,0 +1,27 @@
+# Instructions for modifying the Workspace view
+This is a set of instructions I created to get the Workspace window to render all of its content when running Dolphin Smalltalk under Linux. 
+
+## The problem
+There are a couple of issues related to the display­-or lack of it­-of vertical toolbars under Linux. The current Workspace window previous to Dolphin-7.1.2 appears to display correctly only due to certain assumptions being made about the underlying code in CommCtl32. Versions of Dolphin after 7.1.1 display fine over on the Windows platform, but don't display particularly well on Linux's wine implemenation.
+
+Most of the apparent bugs seem to be created due to the version of comctl32 installed with wine which originated with Windows 98. Later versions of comctl32 or CommCtl32 use different internals to display icons and toolbars, but there can often be conflicts with wine if we install native versions of CommCtl32.
+
+## A partial solution
+A previous page listed the instructions I gave for installing Dolphin Smalltalk under Linux. They included installation of net35, which is supposed to have a commctl32 that is more suitable. I don't know if that is being used, however.
+
+Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>resource_Default_view.
+
++ Open up the SmalltalkWorkspaceDocument class-side in a System Browser.
++Look for the resource_Default_view method, and follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
+++ Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2.
++ Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
++ Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
++ Change the extent by swapping the two integers. For example, where it might be (23@120), change that to (120@23).
++ Drag the toolbar item up to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
++ Do the same for the other two toolbar items in the second toolbar.
++ Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
++ Once you're happy with the look, save the view back to the image and close out of the Composer.
+
+You should have a Workspace that'll work happily under Linux without causing graphical glitches in the rest of Dolphin Smalltalk.
+
+
