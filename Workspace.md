@@ -17,7 +17,8 @@ Open up the SmalltalkWorkspaceDocument class-side in a System Browser, and look 
 
 Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2. This is reflected in some of the images that follow.
 
-7.1 Properties tab: ![Properties-7.1](WorkspaceCorrectionStep1.png)  7.2 Properties tab: ![Properties-7.2](WorkspaceCorrectionStep1a.png)
+7.1 Properties tab: ![Properties-7.1](WorkspaceCorrectionStep1.png)
+7.2 Properties tab: ![Properties-7.2](WorkspaceCorrectionStep1a.png)
 
 Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
 
@@ -43,8 +44,7 @@ Repeat the steps above for the other two toolbar items in the second toolbar.
 
 ![Menu entry Ctl-T](WorkspaceCorrectionStep7.png)
 
-+ Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
-+ Once you're happy with the look, save the view back to the image and close out of the Composer.
+Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. When you're happy with the look, save the view back to the image and close out of the Composer.
 
 ![Workspace - almost](DolphinWorkspaceWorks-almost.png)
 
