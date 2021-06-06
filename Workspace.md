@@ -33,7 +33,8 @@ Change the extent by swapping the two integers. For example, where it might be (
 + Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
 + Once you're happy with the look, save the view back to the image and close out of the Composer.
 
-[Workspace - almost](DolphinWorkspaceWorks-almost.png)
+![Workspace - almost](DolphinWorkspaceWorks-almost.png)
+
 At this stage, the second—now empty—toolbar is still in the window. You can either elect to leave this as is, or remove the toolbar in the View Composer and save the view again.
 
 ![Workspace image](DolphinWorkspaceWorks.png)
