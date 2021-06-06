@@ -2,7 +2,7 @@
 This is a set of instructions I created to get the Workspace window to render all of its content when running Dolphin Smalltalk under Linux. 
 
 ## The problem
-There are a couple of issues related to the display­-or lack of it­-of vertical toolbars under Linux. The current Workspace window previous to Dolphin-7.1.2 appears to display correctly only due to certain assumptions being made about the underlying code in CommCtl32. Versions of Dolphin after 7.1.1 display fine over on the Windows platform, but don't display particularly well on Linux's wine implemenation.
+There are a couple of issues related to the display­—or lack of it—of vertical toolbars under Linux. The current Workspace window previous to Dolphin-7.1.2 appears to display correctly only due to certain assumptions being made about the underlying code in CommCtl32. Versions of Dolphin after 7.1.1 display fine over on the Windows platform, but don't display particularly well on Linux's wine implemenation.
 
 Most of the apparent bugs seem to be created due to the version of comctl32 installed with wine which originated with Windows 98. Later versions of comctl32 or CommCtl32 use different internals to display icons and toolbars, but there can often be conflicts with wine if we install native versions of CommCtl32.
 
