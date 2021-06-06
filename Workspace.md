@@ -22,6 +22,8 @@ Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>re
 + Once you've done this, test out the new dialog (Ctl-T). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine.
 + Once you're happy with the look, save the view back to the image and close out of the Composer.
 
+![Workspace image](DolphinWorkspaceWorks.png)
+
 You should have a Workspace that'll work happily under Linux without causing graphical glitches in the rest of Dolphin Smalltalk.
 
 
