@@ -15,7 +15,7 @@ Instead, we can rework the toolbars in the method SmalltalkWorkspaceDocument>>re
 
 Open up the SmalltalkWorkspaceDocument class-side in a System Browser, and look for the resource_Default_view method. Follow the instructions in there for opening that view in a View Composer—usually selecting the whole openOn: (Smalltalk.ResourceIdentifier class: self selector: #resource_Default_view) line and Ctl-E (Evaluate) will bring up the Composer on the view.
 
-Note that this line might change a bit between Dolphin 7.1 and 7.2, as class categories have had a fairly substantial reorganization for 7.2. This is reflected in some of the images that follow.
+Note that this line changed a bit between Dolphin 7.1 and 7.2/8.x, as class categories have had a fairly substantial reorganization for 7.2. This is reflected in some of the images that follow.
 
 7.1 Properties tab: ![Properties-7.1](WorkspaceCorrectionStep1.png)
 
@@ -27,7 +27,7 @@ Go over to the right side of the View, and open both toolbars. The first toolbar
 
 7.2/8.x drop into this toolbar ![Expanded toolbars](WorkspaceCorrectionStep2a.png)
 
-Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
+Grab the first entry from toolbar2, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
 
 ![Select extent](WorkspaceCorrectionStep3a.png)
 
@@ -39,17 +39,17 @@ For example, where it might be (23@125), change that to (125@23) and hit Accept.
 
 ![Correct extent integers](WorkspaceCorrectionStep5a.png)
 
-Drag the toolbar item up from the embedded toolbar to the parent toolbar1. You should then see the boxes of the toolbar item turn up in the top toolbar.
+Drag the toolbar item up from the embedded toolbar to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
 
 ![All entries shifted](WorkspaceCorrectionStep6a.png)
 
-Repeat the steps above for the other two toolbar items in the second toolbar.
+Repeat the steps above for the other two toolbar items still in toolbar2. The edit tools will also need a change of extent much like the Workspace tools.
 
 ![Menu entry Ctl-T](WorkspaceCorrectionStep7.png)
 
-Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. You can also rearrange the groups of items with the Align tab at the bottom of the view window to your taste before saving. Check each to see how it works for you.
+Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. You can also rearrange the groups of items with the Arrange tab at the bottom of the view window to your taste before saving. Check each to see how it works for you.
 
-At this stage, the second—now empty—toolbar is still in the window.
+At this stage, the now-empty toolbar2 still shows at the right hand side of the workspace.
 
 ![Workspace - almost](DolphinWorkspaceWorks-almost.png)
 
