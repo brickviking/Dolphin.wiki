@@ -47,11 +47,13 @@ Repeat the steps above for the other two toolbar items in the second toolbar.
 
 ![Menu entry Ctl-T](WorkspaceCorrectionStep7.png)
 
-Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. At this stage, the second—now empty—toolbar is still in the window.
+Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. You can also rearrange the groups of items with the Align tab at the bottom of the view window to your taste before saving. Check each to see how it works for you.
+
+At this stage, the second—now empty—toolbar is still in the window.
 
 ![Workspace - almost](DolphinWorkspaceWorks-almost.png)
 
-You can either elect to leave this as is, or remove the toolbar in the View Composer. You can also rearrange the groups of items with the Align tab at the bottom of the view window to your taste before saving. Check each to see how it works for you.
+You can either elect to leave this as is, or remove the empty toolbar—but not the embedded one—in the View Composer. 
 
  When you're happy with the look, save the view back to the image and close out of the Composer.
 
