@@ -69,7 +69,9 @@ project still has to continue to generate a CHM each time the documentation
 updates. To be fair, this could be done within the compilation phase within
 Visual Studio, as many other projects have probably done.
 
-### Option 2a. Instead of using a chm file, bring all Help text and pictures into the
+### Option 2a. Make Help files internal too
+
+Instead of using a chm file, bring all Help text and pictures into the
 Smalltalk image, so that it can be referred to directly.
 + An advantage is that we don't have to have Sandcastle/Help Workshop around
 to convert the files into chm.
