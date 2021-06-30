@@ -3,7 +3,7 @@
 ## Introduction
 
 Dolphin Smalltalk 7 (as has every version previous to it since 4.x) uses a .CHM
-file and previously used a .HLP file for Popup Help. There are reasons this
+file and previously also used a .HLP file for Popup Help. There are reasons this
 works the way it does, and there are reasons why it could be better.
 
 ## Current state of play
@@ -69,14 +69,14 @@ project still has to continue to generate a CHM each time the documentation
 updates. To be fair, this could be done within the compilation phase within
 Visual Studio, as many other projects have probably done.
 
-2a. Instead of using a chm file, bring all Help text and pictures into the
+### Option 2a. Instead of using a chm file, bring all Help text and pictures into the
 Smalltalk image, so that it can be referred to directly.
 + An advantage is that we don't have to have Sandcastle/Help Workshop around
 to convert the files into chm.
 * The disadvantage is that this would obviously make the image larger,
 which should probably be avoided.
 
-### Option 3: keep Help external to the image but convert it to HTML
+### Option 3: Keep Help external to the image but convert it to HTML
 
 This might be easier than the previous two options in that tools exist now to
 render the original .xml files into HTML. A filetree can readily be built to
@@ -98,7 +98,7 @@ A note: in the past, this is exactly how the help was originally delivered back
 in the days of Dolphin 1.1/2.1, as a series of *.htm files that were opened up
 in the browser from the Help menu.
 
-### Option 4: drop all Help altogether
+### Option 4: Drop all Help altogether
 
 Not much use for anyone but experienced Dolphinistas, but would deal with the
 thorny problem of how to render the text by simply not rendering any text
