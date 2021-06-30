@@ -69,10 +69,12 @@ project still has to continue to generate a CHM each time the documentation
 updates. To be fair, this could be done within the compilation phase within
 Visual Studio, as many other projects have probably done.
 
-2. Bring all Help text and pictures into the Smalltalk image, so that it can be
-referred to directly. The disadvantage of this would obviously make the image
-larger, which should probably be avoided.
-
+2a. Instead of using a chm file, bring all Help text and pictures into the
+Smalltalk image, so that it can be referred to directly.
++ An advantage is that we don't have to have Sandcastle/Help Workshop around
+to convert the files into chm.
+* The disadvantage is that this would obviously make the image larger,
+which should probably be avoided.
 
 ### Option 3: keep Help external to the image but convert it to HTML
 
@@ -102,6 +104,8 @@ Not much use for anyone but experienced Dolphinistas, but would deal with the
 thorny problem of how to render the text by simply not rendering any text
 whatsoever. I don't view this as a serious option. A slight alteration to this
 could be expanding the comments in each method, but that would change the focus
-from a book format to a method format.
+from a book format to a method format. It also leaves out all the good material
+from the chapters that aren't simply duplicated inside method comments, such as
+the list of patterns.
 
 
