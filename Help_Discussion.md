@@ -4,7 +4,8 @@
 
 Dolphin Smalltalk 7 (as has every version previous to it since 4.x) uses a .CHM
 file and previously also used a .HLP file for Popup Help. There are reasons this
-works the way it does, and there are reasons why it could be better.
+works the way it does, and there are reasons why it could be better. I address D7
+specifically, but the same currently applies to the development version of D8.
 
 ## Current state of play
 
