@@ -70,8 +70,8 @@ updates. To be fair, this could be done within the compilation phase within
 Visual Studio, as many other projects have probably done.
 
 2. Bring all Help text and pictures into the Smalltalk image, so that it can be
-   referred to directly. The disadvantage of this would obviously make the
-   image larger, which should probably be avoided.
+referred to directly. The disadvantage of this would obviously make the image
+larger, which should probably be avoided.
 
 
 ### Option 3: keep Help external to the image but convert it to HTML

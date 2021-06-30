@@ -19,11 +19,13 @@ Note that this line might change a bit between Dolphin 7.1 and 7.2, as class cat
 
 7.1 Properties tab: ![Properties-7.1](WorkspaceCorrectionStep1.png)
 
-7.2 Properties tab: ![Properties-7.2](WorkspaceCorrectionStep1a.png)
+7.2/8.x Properties tab: ![Properties-7.2/8.x](WorkspaceCorrectionStep1a.png)
 
 Go over to the right side of the View, and open both toolbars. The first toolbar has an embedded toolbar in it that we can use to shuffle toolbar items between.
 
-![Expanded toolbars](WorkspaceCorrectionStep2.png)
+7.1 drop into this toolbar ![Expanded toolbars](WorkspaceCorrectionStep2.png)
+
+7.2/8.x drop into this toolbar ![Expanded toolbars](WorkspaceCorrectionStep2a.png)
 
 Grab the first entry from the second toolbar, and drag it over to the little embedded toolbar. You'll see that the boxes don't go in the right direction, we'll cure that right now.
 
@@ -33,11 +35,11 @@ Change the extent by swapping the two integers.
 
 ![Swap extent integers](WorkspaceCorrectionStep4a.png)
 
-For example, where it might be (23@120), change that to (120@23) and hit Accept.
+For example, where it might be (23@125), change that to (125@23) and hit Accept.
 
 ![Correct extent integers](WorkspaceCorrectionStep5a.png)
 
-Drag the toolbar item up to the parent toolbar. You should then see the boxes of the toolbar item turn up in the top toolbar.
+Drag the toolbar item up from the embedded toolbar to the parent toolbar1. You should then see the boxes of the toolbar item turn up in the top toolbar.
 
 ![All entries shifted](WorkspaceCorrectionStep6a.png)
 
@@ -45,11 +47,13 @@ Repeat the steps above for the other two toolbar items in the second toolbar.
 
 ![Menu entry Ctl-T](WorkspaceCorrectionStep7.png)
 
-Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. When you're happy with the look, save the view back to the image and close out of the Composer.
+Once you've done this, test out the new dialog (Ctl-T, found in the File menu of the View Composer). You should see all the items in the top toolbar, though depending on the width of the workspace, some of these might drop down to the next line so that they take two lines of items. This should be fine. At this stage, the second—now empty—toolbar is still in the window.
 
 ![Workspace - almost](DolphinWorkspaceWorks-almost.png)
 
-At this stage, the second—now empty—toolbar is still in the window. You can either elect to leave this as is, or remove the toolbar in the View Composer and save the view again.
+You can either elect to leave this as is, or remove the toolbar in the View Composer. You can also rearrange the groups of items with the Align tab at the bottom of the view window to your taste before saving. Check each to see how it works for you.
+
+ When you're happy with the look, save the view back to the image and close out of the Composer.
 
 ![Workspace image](DolphinWorkspaceWorks.png)
 
