@@ -92,6 +92,10 @@ either, but there are precious few environments that do a good job of rendering
 XML content without some understanding of the internals to the process of
 rendering it to viewable text.
 
+A note: in the past, this is exactly how the help was originally delivered back
+in the days of Dolphin 1.1/2.1, as a series of *.htm files that were opened up
+in the browser from the Help menu.
+
 ### Option 4: drop all Help altogether
 
 Not much use for anyone but experienced Dolphinistas, but would deal with the
